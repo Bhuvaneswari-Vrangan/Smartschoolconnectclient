@@ -28,9 +28,9 @@ export function errorMessage(err: unknown): string {
 interface AuthResult { token: string; user: User }
 
 export const authApi = {
-  login: (email: string, password: string) => http.post<AuthResult>('api/auth/login', { email, password }).then((r) => r.data),
-  register: (input: RegisterInput) => http.post<AuthResult>('api/auth/register', input).then((r) => r.data),
-  me: () => http.get<{ user: User }>('api/auth/me').then((r) => r.data.user),
+  login: (email: string, password: string) => http.post<AuthResult>('/auth/login', { email, password }).then((r) => r.data),
+  register: (input: RegisterInput) => http.post<AuthResult>('/auth/register', input).then((r) => r.data),
+  me: () => http.get<{ user: User }>('/auth/me').then((r) => r.data.user),
 };
 
 export const homeworkApi = {
